@@ -1,153 +1,192 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alex [Bio]</title>
+  <title>LX</title>
   <meta http-equiv="onion-location" content="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/></svg>" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
+      width: 100%;
       height: 100%;
-      background: #0a0a0a;
-      color: #e8e8e8;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
+      background: #000000;
+      color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      user-select: none;
+      -webkit-user-select: none;
     }
+
+    ::selection { background: #ffffff; color: #000000; }
 
     body {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
     }
 
-    main {
-      width: 100%;
-      max-width: 600px;
+    .card {
+      width: 360px;
+      max-width: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     h1 {
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: #f0f0f0;
-      margin-bottom: 8px;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.45);
     }
 
-    p {
-      font-size: 14px;
-      line-height: 1.55;
-      color: #8c8c8c;
-      margin-bottom: 20px;
-    }
-
-    .addr {
-      display: block;
-      width: 100%;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      background: #121212;
-      border: 1px solid #242424;
-      border-radius: 4px;
-      color: #d8d8d8;
-      font-family: ui-monospace, "Cascadia Mono", SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12.5px;
-      line-height: 1.45;
-      text-decoration: none;
-      word-break: break-all;
-      transition: border-color 0.15s ease;
-    }
-
-    .addr:hover {
-      border-color: #3f3f3f;
-    }
-
-    .actions {
+    .info {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .label {
+      opacity: 0.42;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .value {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .value a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.35);
+      text-underline-offset: 4px;
+      transition: text-decoration-color 0.2s ease;
+    }
+
+    .value a:hover {
+      text-decoration-color: #ffffff;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 38px;
-      padding: 0 16px;
-      border-radius: 4px;
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
       font-family: inherit;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: center;
       text-decoration: none;
       cursor: pointer;
-      transition: opacity 0.15s ease, border-color 0.15s ease;
+      overflow: hidden;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.12s ease;
     }
 
-    .btn-primary {
-      background: #ececec;
-      color: #0a0a0a;
-      border: 1px solid #ececec;
+    .btn:hover {
+      border-color: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.05);
     }
 
-    .btn-primary:hover { opacity: 0.88; }
-
-    .btn-secondary {
-      background: #121212;
-      color: #d8d8d8;
-      border: 1px solid #282828;
+    .btn:active {
+      transform: scale(0.98);
     }
-
-    .btn-secondary:hover { border-color: #4a4a4a; }
 
     .btn:focus-visible,
-    .addr:focus-visible,
+    .value a:focus-visible,
     .foot a:focus-visible {
-      outline: 2px solid #ececec;
+      outline: 1px solid #ffffff;
       outline-offset: 2px;
     }
 
     .foot {
-      margin: 0;
-      font-size: 12.5px;
-      color: #666666;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      opacity: 0.5;
     }
 
     .foot a {
-      color: #a8a8a8;
+      color: #ffffff;
       text-decoration: underline;
-      text-decoration-color: #333333;
+      text-decoration-color: rgba(255, 255, 255, 0.35);
       text-underline-offset: 3px;
     }
 
     .foot a:hover {
-      color: #e8e8e8;
-      text-decoration-color: #888888;
-    }
-
-    @media (max-width: 520px) {
-      .actions { flex-direction: column; }
-      .btn { width: 100%; }
+      opacity: 1;
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Alex [Bio]</h1>
-    <p>Сайт доступен только в сети Tor. В Tor Browser откройте адрес ниже или нажмите кнопку перехода в адресной строке.</p>
+  <section class="card" aria-label="LX">
+    <header class="header">
+      <h1>LX</h1>
+    </header>
 
-    <a class="addr" id="onionLink" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">alexbio</a>
-
-    <div class="actions">
-      <a class="btn btn-primary" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">Открыть в Tor</a>
-      <button class="btn btn-secondary" type="button" id="copyBtn">Копировать</button>
+    <div class="info">
+      <div class="row">
+        <span class="label">Name</span>
+        <span class="value">ALEX</span>
+      </div>
+      <div class="row">
+        <span class="label">Network</span>
+        <span class="value">TOR v3</span>
+      </div>
+      <div class="row">
+        <span class="label">Link</span>
+        <span class="value">
+          <a id="onionLink" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">alexbio</a>
+        </span>
+      </div>
     </div>
 
-    <p class="foot">Нет Tor Browser? <a href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer">torproject.org/download</a></p>
-  </main>
+    <div class="buttons">
+      <a class="btn" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">Open in Tor</a>
+      <button class="btn" type="button" id="copyBtn">Copy Address</button>
+    </div>
+
+    <footer class="foot">
+      <a href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer">torproject.org/download</a>
+    </footer>
+  </section>
 
   <script>
     (function () {
@@ -164,9 +203,9 @@
           s.removeAllRanges();
           s.addRange(r);
         }
-        btn.textContent = "Скопировано";
+        btn.textContent = "Copied";
         clearTimeout(t);
-        t = setTimeout(() => { btn.textContent = "Копировать"; }, 1600);
+        t = setTimeout(() => { btn.textContent = "Copy Address"; }, 1600);
       });
     })();
   </script>
