@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex [Bio] — .onion</title>
+  <meta http-equiv="onion-location" content="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #0b0b10;
+      color: #e9e9f1;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: #14141d;
+      border: 1px solid #262638;
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    p {
+      color: #9da0b5;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .addr {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0b0b10;
+      border: 1px solid #2e2e44;
+      color: #c59bff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      word-break: break-all;
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+    .btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    button, .btn {
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    button:hover, .btn:hover { opacity: 0.88; }
+    .primary {
+      background: #7d4698;
+      color: #ffffff;
+    }
+    .secondary {
+      background: #232333;
+      color: #e9e9f1;
+      border: 1px solid #323248;
+    }
+    .hint {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #6f738a;
+    }
+    .hint a { color: #b589ff; text-decoration: none; }
+    .hint a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Alex [Bio]</h1>
+    <p>Этот сайт доступен только в сети Tor (.onion).<br />В Tor Browser нажмите кнопку <b>«Открыть в .onion»</b> в адресной строке или кнопку ниже.</p>
+
+    <a class="addr" id="onionLink" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">
+      http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/
+    </a>
+
+    <div class="btns">
+      <a class="btn primary" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">Открыть в Tor</a>
+      <button class="secondary" type="button" id="copyBtn">Скопировать ссылку</button>
+    </div>
+
+    <div class="hint">
+      Нет Tor Browser? <a href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer">Скачать с официального сайта</a>
+    </div>
+  </div>
+
+  <script>
+    const url = "http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/";
+    const btn = document.getElementById("copyBtn");
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        btn.textContent = "Скопировано!";
+        setTimeout(() => (btn.textContent = "Скопировать ссылку"), 1800);
+      } catch {
+        const range = document.createRange();
+        range.selectNode(document.getElementById("onionLink"));
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    });
+  </script>
+</body>
+</html>
