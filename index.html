@@ -5,124 +5,267 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alex [Bio] — .onion</title>
   <meta http-equiv="onion-location" content="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><circle cx='50' cy='50' r='22' fill='none' stroke='%23fff' stroke-width='4'/></svg>" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --void: #000000;
+      --starlight: #F2F2F0;
+      --dust: #8A8D91;
+      --hairline: #262628;
+      --ink: #000000;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--void);
+      color: var(--starlight);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
     body {
-      min-height: 100vh;
+      position: relative;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: #0b0b10;
-      color: #e9e9f1;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: clamp(28px, 6vw, 72px);
     }
-    .card {
+
+    /* Single quiet visual motif: orbital horizon rings echoing the black hole bio-site */
+    .orbit {
+      position: fixed;
+      top: 50%;
+      right: -18vw;
+      width: min(74vw, 920px);
+      height: min(74vw, 920px);
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orbit svg {
       width: 100%;
-      max-width: 520px;
-      background: #14141d;
-      border: 1px solid #262638;
-      border-radius: 16px;
-      padding: 28px;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      height: 100%;
+      display: block;
     }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 760px;
+      margin-left: clamp(0px, 6vw, 96px);
+    }
+
     h1 {
-      font-size: 22px;
-      margin-bottom: 10px;
-      letter-spacing: 0.3px;
-    }
-    p {
-      color: #9da0b5;
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: clamp(2.4rem, 6vw, 4.25rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      color: var(--starlight);
       margin-bottom: 20px;
     }
-    .addr {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      background: #0b0b10;
-      border: 1px solid #2e2e44;
-      color: #c59bff;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
+
+    .lead {
+      max-width: 52ch;
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.62;
+      color: var(--dust);
+      margin-bottom: 40px;
+    }
+
+    .address-block {
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 20px 0;
+      margin-bottom: 28px;
+    }
+
+    .onion-url {
+      display: inline-block;
+      max-width: 100%;
+      font-family: var(--mono);
+      font-size: clamp(0.76rem, 1.2vw, 0.94rem);
+      line-height: 1.5;
+      color: var(--starlight);
+      text-decoration: none;
       word-break: break-all;
-      margin-bottom: 16px;
-      text-decoration: none;
+      transition: opacity 0.2s ease;
     }
-    .btns {
+
+    .onion-url:hover {
+      opacity: 0.72;
+    }
+
+    .onion-url:focus-visible,
+    .btn:focus-visible,
+    .foot a:focus-visible {
+      outline: 2px solid var(--starlight);
+      outline-offset: 4px;
+    }
+
+    .actions {
       display: flex;
-      gap: 10px;
-      justify-content: center;
       flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
     }
-    button, .btn {
-      appearance: none;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 18px;
-      font-size: 14px;
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 24px;
+      border-radius: 2px;
+      font-family: var(--sans);
+      font-size: 0.94rem;
       font-weight: 600;
-      cursor: pointer;
+      letter-spacing: -0.01em;
       text-decoration: none;
-      transition: opacity 0.15s ease;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
-    button:hover, .btn:hover { opacity: 0.88; }
-    .primary {
-      background: #7d4698;
-      color: #ffffff;
+
+    .btn-primary {
+      background: var(--starlight);
+      color: var(--ink);
+      border: 1px solid var(--starlight);
     }
-    .secondary {
-      background: #232333;
-      color: #e9e9f1;
-      border: 1px solid #323248;
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--starlight);
     }
-    .hint {
-      margin-top: 16px;
-      font-size: 12px;
-      color: #6f738a;
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--starlight);
+      border: 1px solid var(--hairline);
     }
-    .hint a { color: #b589ff; text-decoration: none; }
-    .hint a:hover { text-decoration: underline; }
+
+    .btn-secondary:hover {
+      border-color: var(--starlight);
+    }
+
+    .foot {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--dust);
+    }
+
+    .foot a {
+      color: var(--starlight);
+      text-decoration: underline;
+      text-decoration-color: var(--hairline);
+      text-underline-offset: 4px;
+      transition: text-decoration-color 0.18s ease;
+    }
+
+    .foot a:hover {
+      text-decoration-color: var(--starlight);
+    }
+
+    /* One subtle orchestrated entrance */
+    @keyframes settle {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    main {
+      animation: settle 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      main { animation: none; }
+      .btn, .onion-url, .foot a { transition: none; }
+    }
+
+    @media (max-width: 720px) {
+      .orbit {
+        top: -12vw;
+        right: -34vw;
+        width: 96vw;
+        height: 96vw;
+        transform: none;
+        opacity: 0.65;
+      }
+      main { margin-left: 0; }
+      .actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Alex [Bio]</h1>
-    <p>Этот сайт доступен только в сети Tor (.onion).<br />В Tor Browser нажмите кнопку <b>«Открыть в .onion»</b> в адресной строке или кнопку ниже.</p>
-
-    <a class="addr" id="onionLink" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">
-      http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/
-    </a>
-
-    <div class="btns">
-      <a class="btn primary" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">Открыть в Tor</a>
-      <button class="secondary" type="button" id="copyBtn">Скопировать ссылку</button>
-    </div>
-
-    <div class="hint">
-      Нет Tor Browser? <a href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer">Скачать с официального сайта</a>
-    </div>
+  <div class="orbit" aria-hidden="true">
+    <svg viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="rim" cx="50%" cy="50%" r="50%">
+          <stop offset="56%" stop-color="#000000" stop-opacity="1" />
+          <stop offset="68%" stop-color="#ffffff" stop-opacity="0.16" />
+          <stop offset="82%" stop-color="#ffffff" stop-opacity="0.03" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="400" cy="400" r="360" fill="url(#rim)" />
+      <circle cx="400" cy="400" r="245" fill="#000000" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1" />
+      <circle cx="400" cy="400" r="292" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1" />
+      <ellipse cx="400" cy="400" rx="372" ry="72" transform="rotate(-12 400 400)" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+      <ellipse cx="400" cy="400" rx="330" ry="52" transform="rotate(-12 400 400)" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1" />
+    </svg>
   </div>
 
+  <main>
+    <h1>Alex [Bio]</h1>
+    <p class="lead">
+      Страница доступна только в сети Tor. В Tor Browser нажмите кнопку перехода в адресной строке или откройте адрес ниже.
+    </p>
+
+    <div class="address-block">
+      <a class="onion-url" id="onionLink" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/</a>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">Открыть в Tor</a>
+      <button class="btn btn-secondary" type="button" id="copyBtn">Скопировать адрес</button>
+    </div>
+
+    <p class="foot">
+      Нет Tor Browser? <a href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer">Скачать с torproject.org</a>
+    </p>
+  </main>
+
   <script>
-    const url = "http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/";
-    const btn = document.getElementById("copyBtn");
-    btn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(url);
-        btn.textContent = "Скопировано!";
-        setTimeout(() => (btn.textContent = "Скопировать ссылку"), 1800);
-      } catch {
-        const range = document.createRange();
-        range.selectNode(document.getElementById("onionLink"));
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-      }
-    });
+    (function () {
+      const url = "http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/";
+      const btn = document.getElementById("copyBtn");
+      let timer = null;
+
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch (_) {
+          const range = document.createRange();
+          range.selectNode(document.getElementById("onionLink"));
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        btn.textContent = "Скопировано";
+        clearTimeout(timer);
+        timer = setTimeout(() => { btn.textContent = "Скопировать адрес"; }, 1800);
+      });
+    })();
   </script>
 </body>
 </html>
