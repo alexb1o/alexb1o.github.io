@@ -3,267 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alex [Bio] — .onion</title>
+  <title>Alex [Bio]</title>
   <meta http-equiv="onion-location" content="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><circle cx='50' cy='50' r='22' fill='none' stroke='%23fff' stroke-width='4'/></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/></svg>" />
   <style>
-    :root {
-      --void: #000000;
-      --starlight: #F2F2F0;
-      --dust: #8A8D91;
-      --hairline: #262628;
-      --ink: #000000;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-      --mono: "Cascadia Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      min-height: 100%;
-      background: var(--void);
-      color: var(--starlight);
-      font-family: var(--sans);
+      height: 100%;
+      background: #0a0a0a;
+      color: #e8e8e8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
     }
 
     body {
-      position: relative;
       display: flex;
       align-items: center;
-      min-height: 100vh;
-      overflow-x: hidden;
-      padding: clamp(28px, 6vw, 72px);
-    }
-
-    /* Single quiet visual motif: orbital horizon rings echoing the black hole bio-site */
-    .orbit {
-      position: fixed;
-      top: 50%;
-      right: -18vw;
-      width: min(74vw, 920px);
-      height: min(74vw, 920px);
-      transform: translateY(-50%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .orbit svg {
-      width: 100%;
-      height: 100%;
-      display: block;
+      justify-content: center;
+      padding: 24px;
     }
 
     main {
-      position: relative;
-      z-index: 1;
       width: 100%;
-      max-width: 760px;
-      margin-left: clamp(0px, 6vw, 96px);
+      max-width: 600px;
     }
 
     h1 {
-      font-size: clamp(2.4rem, 6vw, 4.25rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.02;
-      color: var(--starlight);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #f0f0f0;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #8c8c8c;
       margin-bottom: 20px;
     }
 
-    .lead {
-      max-width: 52ch;
-      font-size: clamp(1rem, 1.5vw, 1.125rem);
-      line-height: 1.62;
-      color: var(--dust);
-      margin-bottom: 40px;
-    }
-
-    .address-block {
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-      padding: 20px 0;
-      margin-bottom: 28px;
-    }
-
-    .onion-url {
-      display: inline-block;
-      max-width: 100%;
-      font-family: var(--mono);
-      font-size: clamp(0.76rem, 1.2vw, 0.94rem);
-      line-height: 1.5;
-      color: var(--starlight);
+    .addr {
+      display: block;
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      background: #121212;
+      border: 1px solid #242424;
+      border-radius: 4px;
+      color: #d8d8d8;
+      font-family: ui-monospace, "Cascadia Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.45;
       text-decoration: none;
       word-break: break-all;
-      transition: opacity 0.2s ease;
+      transition: border-color 0.15s ease;
     }
 
-    .onion-url:hover {
-      opacity: 0.72;
-    }
-
-    .onion-url:focus-visible,
-    .btn:focus-visible,
-    .foot a:focus-visible {
-      outline: 2px solid var(--starlight);
-      outline-offset: 4px;
+    .addr:hover {
+      border-color: #3f3f3f;
     }
 
     .actions {
       display: flex;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 40px;
+      margin-bottom: 20px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 46px;
-      padding: 0 24px;
-      border-radius: 2px;
-      font-family: var(--sans);
-      font-size: 0.94rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
       text-decoration: none;
       cursor: pointer;
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-primary {
-      background: var(--starlight);
-      color: var(--ink);
-      border: 1px solid var(--starlight);
+      background: #ececec;
+      color: #0a0a0a;
+      border: 1px solid #ececec;
     }
 
-    .btn-primary:hover {
-      background: transparent;
-      color: var(--starlight);
-    }
+    .btn-primary:hover { opacity: 0.88; }
 
     .btn-secondary {
-      background: transparent;
-      color: var(--starlight);
-      border: 1px solid var(--hairline);
+      background: #121212;
+      color: #d8d8d8;
+      border: 1px solid #282828;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--starlight);
+    .btn-secondary:hover { border-color: #4a4a4a; }
+
+    .btn:focus-visible,
+    .addr:focus-visible,
+    .foot a:focus-visible {
+      outline: 2px solid #ececec;
+      outline-offset: 2px;
     }
 
     .foot {
-      font-size: 0.9rem;
-      line-height: 1.5;
-      color: var(--dust);
+      margin: 0;
+      font-size: 12.5px;
+      color: #666666;
     }
 
     .foot a {
-      color: var(--starlight);
+      color: #a8a8a8;
       text-decoration: underline;
-      text-decoration-color: var(--hairline);
-      text-underline-offset: 4px;
-      transition: text-decoration-color 0.18s ease;
+      text-decoration-color: #333333;
+      text-underline-offset: 3px;
     }
 
     .foot a:hover {
-      text-decoration-color: var(--starlight);
+      color: #e8e8e8;
+      text-decoration-color: #888888;
     }
 
-    /* One subtle orchestrated entrance */
-    @keyframes settle {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    main {
-      animation: settle 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      main { animation: none; }
-      .btn, .onion-url, .foot a { transition: none; }
-    }
-
-    @media (max-width: 720px) {
-      .orbit {
-        top: -12vw;
-        right: -34vw;
-        width: 96vw;
-        height: 96vw;
-        transform: none;
-        opacity: 0.65;
-      }
-      main { margin-left: 0; }
+    @media (max-width: 520px) {
       .actions { flex-direction: column; }
       .btn { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="orbit" aria-hidden="true">
-    <svg viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="rim" cx="50%" cy="50%" r="50%">
-          <stop offset="56%" stop-color="#000000" stop-opacity="1" />
-          <stop offset="68%" stop-color="#ffffff" stop-opacity="0.16" />
-          <stop offset="82%" stop-color="#ffffff" stop-opacity="0.03" />
-          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-      <circle cx="400" cy="400" r="360" fill="url(#rim)" />
-      <circle cx="400" cy="400" r="245" fill="#000000" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1" />
-      <circle cx="400" cy="400" r="292" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1" />
-      <ellipse cx="400" cy="400" rx="372" ry="72" transform="rotate(-12 400 400)" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
-      <ellipse cx="400" cy="400" rx="330" ry="52" transform="rotate(-12 400 400)" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1" />
-    </svg>
-  </div>
-
   <main>
     <h1>Alex [Bio]</h1>
-    <p class="lead">
-      Страница доступна только в сети Tor. В Tor Browser нажмите кнопку перехода в адресной строке или откройте адрес ниже.
-    </p>
+    <p>Сайт доступен только в сети Tor. В Tor Browser откройте адрес ниже или нажмите кнопку перехода в адресной строке.</p>
 
-    <div class="address-block">
-      <a class="onion-url" id="onionLink" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/</a>
-    </div>
+    <a class="addr" id="onionLink" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/</a>
 
     <div class="actions">
       <a class="btn btn-primary" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">Открыть в Tor</a>
-      <button class="btn btn-secondary" type="button" id="copyBtn">Скопировать адрес</button>
+      <button class="btn btn-secondary" type="button" id="copyBtn">Копировать</button>
     </div>
 
-    <p class="foot">
-      Нет Tor Browser? <a href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer">Скачать с torproject.org</a>
-    </p>
+    <p class="foot">Нет Tor Browser? <a href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer">torproject.org/download</a></p>
   </main>
 
   <script>
     (function () {
       const url = "http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/";
       const btn = document.getElementById("copyBtn");
-      let timer = null;
-
+      let t = null;
       btn.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(url);
         } catch (_) {
-          const range = document.createRange();
-          range.selectNode(document.getElementById("onionLink"));
-          const sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
+          const r = document.createRange();
+          r.selectNode(document.getElementById("onionLink"));
+          const s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
         }
         btn.textContent = "Скопировано";
-        clearTimeout(timer);
-        timer = setTimeout(() => { btn.textContent = "Скопировать адрес"; }, 1800);
+        clearTimeout(t);
+        t = setTimeout(() => { btn.textContent = "Копировать"; }, 1600);
       });
     })();
   </script>
