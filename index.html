@@ -99,7 +99,6 @@
     }
 
     .btn {
-      position: relative;
       display: block;
       width: 100%;
       padding: 12px;
@@ -114,7 +113,6 @@
       text-align: center;
       text-decoration: none;
       cursor: pointer;
-      overflow: hidden;
       transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.12s ease;
     }
 
@@ -123,36 +121,27 @@
       background: rgba(255, 255, 255, 0.05);
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn:active { transform: scale(0.98); }
 
     .btn:focus-visible,
-    .value a:focus-visible,
-    .foot a:focus-visible {
+    .value a:focus-visible {
       outline: 1px solid #ffffff;
       outline-offset: 2px;
     }
 
-    .foot {
+    .sig {
       padding-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       text-align: center;
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      opacity: 0.5;
+      font-size: 9.5px;
+      line-height: 1.6;
+      opacity: 0.6;
+      white-space: pre-wrap;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
     }
 
-    .foot a {
-      color: #ffffff;
-      text-decoration: underline;
-      text-decoration-color: rgba(255, 255, 255, 0.35);
-      text-underline-offset: 3px;
-    }
-
-    .foot a:hover {
-      opacity: 1;
-    }
+    .sig:hover { opacity: 1; }
   </style>
 </head>
 <body>
@@ -167,45 +156,36 @@
         <span class="value">ALEX</span>
       </div>
       <div class="row">
-        <span class="label">Network</span>
-        <span class="value">TOR v3</span>
+        <span class="label">Age</span>
+        <span class="value">16</span>
       </div>
       <div class="row">
-        <span class="label">Link</span>
+        <span class="label">Onion</span>
         <span class="value">
-          <a id="onionLink" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">alexbio</a>
+          <a href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">alexbio</a>
         </span>
       </div>
     </div>
 
     <div class="buttons">
-      <a class="btn" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">Open in Tor</a>
-      <button class="btn" type="button" id="copyBtn">Copy Address</button>
+      <a class="btn" href="https://t.me/X_3ABUCUM" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a class="btn" href="mailto:blodflixqer@gmail.com">Email</a>
     </div>
 
-    <footer class="foot">
-      <a href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer">torproject.org/download</a>
-    </footer>
+    <div class="sig" id="sig">конченный дегенерат.
+© АЭС GOONER</div>
   </section>
 
   <script>
     (function () {
-      const url = "http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/";
-      const btn = document.getElementById("copyBtn");
+      const sig = document.getElementById("sig");
+      const text = sig.textContent;
       let t = null;
-      btn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(url);
-        } catch (_) {
-          const r = document.createRange();
-          r.selectNode(document.getElementById("onionLink"));
-          const s = window.getSelection();
-          s.removeAllRanges();
-          s.addRange(r);
-        }
-        btn.textContent = "Copied";
+      sig.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(text); } catch (_) {}
+        sig.textContent = "COPIED TO CLIPBOARD";
         clearTimeout(t);
-        t = setTimeout(() => { btn.textContent = "Copy Address"; }, 1600);
+        t = setTimeout(() => { sig.textContent = text; }, 1400);
       });
     })();
   </script>
