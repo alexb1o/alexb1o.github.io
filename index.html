@@ -1,196 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LX</title>
+  <title>LX — Tor</title>
   <meta http-equiv="onion-location" content="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/></svg>" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      width: 100%;
       height: 100%;
-      background: #000000;
-      color: #ffffff;
-      font-family: "Courier New", Courier, monospace;
-      user-select: none;
-      -webkit-user-select: none;
+      background: #0a0a0a;
+      color: #ededed;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-
-    ::selection { background: #ffffff; color: #000000; }
 
     body {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
     }
 
-    .card {
-      width: 360px;
-      max-width: 100%;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .header {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    main {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
     }
 
     h1 {
-      font-size: 36px;
-      font-weight: 900;
+      font-size: 28px;
+      font-weight: 700;
       letter-spacing: -0.02em;
-      text-shadow: 0 0 15px rgba(255, 255, 255, 0.45);
+      margin-bottom: 10px;
     }
 
-    .info {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    p {
       font-size: 14px;
-      letter-spacing: 0.04em;
+      line-height: 1.5;
+      color: #8a8a8a;
+      margin-bottom: 24px;
     }
 
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .label {
-      opacity: 0.42;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
-
-    .value {
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-    .value a {
-      color: #ffffff;
-      text-decoration: underline;
-      text-decoration-color: rgba(255, 255, 255, 0.35);
-      text-underline-offset: 4px;
-      transition: text-decoration-color 0.2s ease;
-    }
-
-    .value a:hover {
-      text-decoration-color: #ffffff;
-    }
-
-    .row-center {
-      display: flex;
-      justify-content: center;
-      padding-top: 4px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      opacity: 0.85;
-    }
-
-    .buttons {
+    .actions {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .btn {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 6px;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
       text-decoration: none;
       cursor: pointer;
-      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.12s ease;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn:hover {
-      border-color: rgba(255, 255, 255, 0.6);
-      background: rgba(255, 255, 255, 0.05);
+    .btn-primary {
+      background: #f0f0f0;
+      color: #0a0a0a;
+      border: 1px solid #f0f0f0;
     }
 
-    .btn:active { transform: scale(0.98); }
+    .btn-primary:hover { opacity: 0.88; }
+
+    .btn-secondary {
+      background: #141414;
+      color: #d4d4d4;
+      border: 1px solid #262626;
+    }
+
+    .btn-secondary:hover { border-color: #444444; }
 
     .btn:focus-visible,
-    .value a:focus-visible {
-      outline: 1px solid #ffffff;
+    .foot a:focus-visible {
+      outline: 2px solid #f0f0f0;
       outline-offset: 2px;
     }
 
-    .sig {
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      text-align: center;
-      font-size: 9.5px;
-      line-height: 1.6;
-      opacity: 0.6;
-      white-space: pre-wrap;
-      cursor: pointer;
-      transition: opacity 0.2s ease;
+    .foot {
+      margin: 0;
+      font-size: 12.5px;
+      color: #666666;
     }
 
-    .sig:hover { opacity: 1; }
+    .foot a {
+      color: #a0a0a0;
+      text-decoration: underline;
+      text-decoration-color: #333333;
+      text-underline-offset: 3px;
+    }
+
+    .foot a:hover {
+      color: #f0f0f0;
+      text-decoration-color: #888888;
+    }
   </style>
 </head>
 <body>
-  <section class="card" aria-label="LX">
-    <header class="header">
-      <h1>LX</h1>
-    </header>
+  <main>
+    <h1>LX</h1>
+    <p>Сайт доступен только в сети Tor.</p>
 
-    <div class="info">
-      <div class="row">
-        <span class="label">Name</span>
-        <span class="value">ALEX</span>
-      </div>
-      <div class="row">
-        <span class="label">Age</span>
-        <span class="value">16</span>
-      </div>
-      <div class="row-center">#securitytorx</div>
+    <div class="actions">
+      <a class="btn btn-primary" href="http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/">Перейти в Tor</a>
+      <button class="btn btn-secondary" type="button" id="copyBtn">Скопировать .onion</button>
     </div>
 
-    <div class="buttons">
-      <a class="btn" href="https://t.me/X_3ABUCUM" target="_blank" rel="noopener noreferrer">Telegram</a>
-      <a class="btn" href="mailto:blodflixqer@gmail.com">Email</a>
-    </div>
-
-    <div class="sig" id="sig">устройся работать
-нахуй</div>
-  </section>
+    <p class="foot">Нет Tor Browser? <a href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer">torproject.org/download</a></p>
+  </main>
 
   <script>
     (function () {
-      const sig = document.getElementById("sig");
-      const text = sig.textContent;
+      const url = "http://alexbiosisbphelx3tcdngy5l6ze7hz65uzttnycxdd5svsuktpnrvad.onion/";
+      const btn = document.getElementById("copyBtn");
       let t = null;
-      sig.addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(text); } catch (_) {}
-        sig.textContent = "COPIED TO CLIPBOARD";
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch (_) {
+          window.prompt("Скопируй адрес:", url);
+        }
+        btn.textContent = "Скопировано";
         clearTimeout(t);
-        t = setTimeout(() => { sig.textContent = text; }, 1400);
+        t = setTimeout(() => { btn.textContent = "Скопировать .onion"; }, 1600);
       });
     })();
   </script>
